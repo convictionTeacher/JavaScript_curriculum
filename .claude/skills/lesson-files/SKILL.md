@@ -1,6 +1,6 @@
 ---
 name: lesson-files
-description: JSカリキュラムのlessonを新規作成・修正するとき、またはcommon/やlessonN/内のファイル（index.html・base.css・style.css・script.js・curriculum.js・sample.js・config.js）を編集するときに使う。各ファイルの役割と必須の記述形式を定める。
+description: JSカリキュラムのlessonを新規作成・修正するとき、またはcommon/やlessonN/内のファイル（index.html・base.css・style.css・script.js・curriculum.js・config.js）を編集するときに使う。各ファイルの役割と必須の記述形式を定める。
 ---
 
 # ファイルごとの役割と記述形式
@@ -69,7 +69,7 @@ CLAUDE.md の「Lesson 共通仕様」「ディレクトリ構造」と合わせ
     <link rel="stylesheet" href="../common/assets/css/base.css" />
     <link rel="stylesheet" href="../common/assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css" /> <!-- lesson の style.css がある場合のみ -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     ```
   - `<body>` の最後で JavaScript を読み込む：
@@ -110,6 +110,7 @@ CLAUDE.md の「Lesson 共通仕様」「ディレクトリ構造」と合わせ
   - 課題で必要な特殊なスタイル
   - デモ用の固有スタイル
 - **原則**: 最小限に留める
+- **中身が空になる場合はファイルを置かず、index.html の読み込み（`<link>`）も削除する**（現状 style.css があるのは lesson4 のみ）
 - **注意**: 共通化できるスタイルは common/assets/css/style.css へ
 
 #### lessonN/assets/js/script.js
@@ -191,20 +192,6 @@ CLAUDE.md の「Lesson 共通仕様」「ディレクトリ構造」と合わせ
 
 - **注意**: 受講者はこのファイルのみ編集する
 
-#### lessonN/assets/js/sample.js
+#### lessonN/assets/js/sample.js（廃止）
 
-- **役割**: curriculum.js の解答例を記載したファイル
-- **内容**: curriculum.js と同じ構造で、関数内に解答コードを記載
-- **読み込み**: index.html で読み込むが、削除しても問題ないようにする
-- **JavaScript 読み込み順**:
-  ```html
-  <script src="../common/assets/js/config.js"></script>
-  <script src="assets/js/script.js"></script>
-  <script src="assets/js/curriculum.js"></script>
-  <script src="assets/js/sample.js"></script>
-  <!-- 解答例（削除可能） -->
-  ```
-- **注意**:
-  - ファイルが存在しない場合でも動作に影響しない
-  - 受講者には配布しない（講師用）
-  - curriculum.js と同じ関数名を使用することで上書きされる
+- 解答例ファイル（sample.js）は廃止。作成しない・index.html で読み込まない

@@ -43,6 +43,8 @@ CLAUDE.md の「演習の難易度の段階」「課題文の記載ルール」�
   - `break` （キーワード）
   - `continue` （キーワード）
   - `i` （変数名）
+- **空欄は1問につき原則2つ**。その Step で学ぶ内容を空欄にする。2つにすると不自然な場合のみ例外として1つ
+- **空欄の答えにクォート（`"` `'` `` ` ``）や括弧を含めない**
 
 ##### コード補完のHTML構造【必須】
 
@@ -74,13 +76,23 @@ CLAUDE.md の「演習の難易度の段階」「課題文の記載ルール」�
 - 各入力欄の前に `<label>` タグで説明を追加
 - 各入力欄に固有のIDを付与（形式: `blank-XYZ`）
 - 不正解メッセージには正解と詳しい解説を含める
-- 空欄は2つまで（1問につき2つの空欄）
+- 空欄は原則2つ（1問につき2つの空欄）
 
 #### 5. 提出課題タブ
 
 - 受講者が完成形のコードを書く唯一の場所
 - 課題内容は curriculum.js に記載する
 - 命名規則・課題文ルールを厳守する
+
+##### 課題文の書き方【厳守】（HTML・curriculum.js 共通）
+
+- **課題文にコードを書かない**（`const data = [...]` など）。必要なデータは文章で示す
+  - 例: 「"PC本体"、"周辺機器"、"ソフトウェア"、"サポート"の4つのカテゴリを、この順番で配列にまとめる。」
+  - 例（複数項目を持つデータ）: 「次の5件の注文を、注文番号・商品名・金額・ステータスを持つデータとして配列にまとめる。」のあとに、1件ずつ `・"A1001"、"ノートPC"、120000円、"未発送"` の形で並べる
+- **変数名・プロパティ名を課題文に書かない**（`orderId` など）。名前は受講者が自由に決める
+- **1つの課題番号に手順が複数あるときは、行頭に ①②③… を振る**（通常の Step・総合演習とも）
+- クラス名には「'.js-xxx-s1'要素」のように「要素」を付ける
+- HTML と curriculum.js の課題文は同じ内容にする。片方を直したら、もう片方も必ず直す
 
 ##### ライブデモエリア【重要】
 
@@ -145,6 +157,27 @@ CLAUDE.md の「演習の難易度の段階」「課題文の記載ルール」�
 - 実務に近いシナリオを使用する
 - 画面への変化を伴う課題を中心に構成
 
+#### 難しいデータ構造は専用の Step で扱う
+
+- オブジェクトを要素に持つ配列（多次元配列）のような一段難しいデータ構造は、簡単な Step に混ぜない
+- 「簡単な配列の Step → オブジェクトの配列の Step → 総合演習」のように、専用の Step を設けてそこでだけ扱う
+- 例: lesson6 は Step1〜7 が簡単な配列、Step8 がオブジェクトの配列、Step9 が総合演習
+- Step を増やす場合は、事前にユーザーに確認する
+
+#### 総合演習のデモの表示欄【厳守】
+
+- 結果を表示する欄に「ここに件数が表示されます」のような仮の文言（プレースホルダー）を入れない。中身は空にする
+- 注釈は「件数：」のような日本語ラベルにせず、**対象要素の js クラス名をそのまま書く**
+- 結果を表示する欄すべてに注釈を付ける
+- ※ 通常の Step のデモにある「ここに〜が表示されます。」は従来どおりでよい
+
+```html
+<div class="p-practice__item">
+  <p>.js-orderCount-s9</p>
+  <p class="js-orderCount-s9"></p>
+</div>
+```
+
 #### 総合演習のHTML構造【厳守】
 
 **重要**: 総合演習（最後のStep）は、通常のStepとは異なる構造を使用する。
@@ -172,36 +205,41 @@ CLAUDE.md の「演習の難易度の段階」「課題文の記載ルール」�
   <div class="p-task">
     <!-- 課題1 -->
     <div class="p-task__item">
-      <span class="c-tag js-tooltip" data-tooltip="問題番号をコピー" data-copy>L5-S8-1</span>
+      <span class="c-tag js-tooltip" data-tooltip="問題番号をコピー" data-copy>L6-S9-1</span>
       <div class="p-task__contents u-flex-1">
-        <strong>課題タイトル</strong>
-        <div class="p-practice u-mt-8">
-          <h2 class="c-title-lesson">デモタイトル</h2>
-          <div class="p-practice__inner u-gap-12">
-            <!-- デモ用 -->
-            <div class="p-practice__card">
-              <p>表示内容：<span class="js-result-stepEight">-</span></p>
+        <strong>注文一覧の表示</strong>
+        <div id="q9_1" class="p-practice u-mt-8">
+          <h2 class="c-title-lesson">注文一覧</h2>
+          <div class="p-practice__inner -column -align-start -gap-16">
+            <div class="p-practice__item">
+              <p>.js-orderCount-s9</p>
+              <p class="js-orderCount-s9"></p>
+            </div>
+            <div class="p-practice__item -column -align-start">
+              <p>.js-orderList-s9</p>
+              <ul class="p-practice__item -column -align-start js-orderList-s9"></ul>
             </div>
           </div>
         </div>
         <p>
-          課題の詳細説明（複数行）。<br />
-          処理の流れを段階的に記述。<br />
-          必要なデータ配列などを提示。<br />
-          const data = [...];
+          ①次の5件の注文を、注文番号・商品名・金額・ステータスを持つデータとして配列にまとめる。<br />
+          &nbsp;&nbsp;・"A1001"、"ノートPC"、120000円、"未発送"<br />
+          &nbsp;&nbsp;・"A1002"、"ワイヤレスマウス"、3500円、"発送済み"<br />
+          ②ページを開いたとき、すべての注文を'.js-orderList-s9'要素に'p-practice__card'クラス付きのli要素で表示する。<br />
+          ③'.js-orderCount-s9'要素に、注文の件数を"全5件"の形式で表示する。
         </p>
       </div>
     </div>
 
     <!-- 課題2 -->
     <div class="p-task__item">
-      <span class="c-tag js-tooltip" data-tooltip="問題番号をコピー" data-copy>L5-S8-2</span>
+      <span class="c-tag js-tooltip" data-tooltip="問題番号をコピー" data-copy>L6-S9-2</span>
       <div class="p-task__contents u-flex-1">
         <strong>課題タイトル</strong>
-        <div class="p-practice u-mt-8">
+        <div id="q9_2" class="p-practice u-mt-8">
           <!-- デモエリア -->
         </div>
-        <p>課題の詳細説明。</p>
+        <p>①課題の詳細説明。</p>
       </div>
     </div>
 
@@ -217,24 +255,24 @@ CLAUDE.md の「演習の難易度の段階」「課題文の記載ルール」�
    - `.c-tag`: 課題番号（L5-S8-1など）
    - `.p-task__contents u-flex-1`: 課題内容のラッパー
    - `<strong>`: 課題のタイトル
-   - `.p-practice u-mt-8`: その課題専用のライブデモエリア
-   - `<p>`: 詳細な課題説明（`<br />`で改行）
+   - `.p-practice u-mt-8`: その課題専用のライブデモエリア（`id="q9_1"` のように q〇_〇 を付ける）
+   - `<p>`: 詳細な課題説明（①②…の手順ごとに`<br />`で改行。コードは書かない）
 3. デモエリアは各課題ごとに独立して配置
 4. 課題説明は複数行にわたり、具体的な処理内容を段階的に記述
 
 **curriculum.jsの記述**:
 
+総合演習は課題ごとに関数を分ける。HTML の課題文と同じ内容を書く（形式は Skill `lesson-files` の curriculum.js を参照）。
+
 ```javascript
 // ===================================
-// L5-S8-1: 課題タイトル
+// L6-S9-1:
+// ①次の5件の注文を、注文番号・商品名・金額・ステータスを持つデータとして配列にまとめる。
+//   ・"A1001"、"ノートPC"、120000円、"未発送"
+//   ・"A1002"、"ワイヤレスマウス"、3500円、"発送済み"
+// ②ページを開いたとき、すべての注文を'.js-orderList-s9'要素に'p-practice__card'クラス付きのli要素で表示する。
+// ③'.js-orderCount-s9'要素に、注文の件数を"全5件"の形式で表示する。
 // ===================================
-// 課題: 詳細な課題説明。
-//       複数行にわたる説明。
-//       必要なデータ配列の提示。
-//       const data = [...];
-//
-// ===================================
-// L5-S8-2: 課題タイトル
-// ===================================
-// 課題: 詳細な課題説明。
+function L6_S9_1() {}
+L6_S9_1();
 ```
