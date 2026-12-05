@@ -35,10 +35,9 @@ L6_S2();
 // ③'.js-menuList-s3'要素の表示を更新する。
 //
 // L6-S3-2:
-// '.js-insertBtn-s3'をクリックしたとき、
-// '.js-insertIndex-s3'のインデックスに
-// '.js-insertInput-s3'の値をspliceで挿入し、`
-// '.js-spliceList-s3'の表示を更新する。
+// ①'.js-insertBtn-s3'要素をクリックしたとき、'.js-insertIndex-s3'要素に入力された番号の位置に'.js-insertInput-s3'要素の値を追加する。
+//   番号は先頭を1とする。
+// ②'.js-menuList-s3'要素の表示を更新する。
 // ===================================
 function L6_S3() {}
 L6_S3();
